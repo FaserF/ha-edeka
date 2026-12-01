@@ -5,5 +5,6 @@
     "DE"
   ],
   "zip_release": true,
-  "filename": "edeka.zip"
+  "filename": "edeka.zip",
+  "homeassistant": "2026.12.0"
 }
