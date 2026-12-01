@@ -459,7 +459,7 @@ class EdekaDataUpdateCoordinator(DataUpdateCoordinator):
             try:
                 market_details = client.get_market_by_id(self.market_id) or {}
             except (EdekaAPIError, TimeoutError, OSError) as e:
-                _LOGGER.warning(
+                _LOGGER.debug(
                     "Could not fetch market details directly by ID %s: %s",
                     self.market_id,
                     e,
@@ -476,7 +476,7 @@ class EdekaDataUpdateCoordinator(DataUpdateCoordinator):
                         if market_details:
                             break
                     except (EdekaAPIError, TimeoutError, OSError) as e:
-                        _LOGGER.warning(
+                        _LOGGER.debug(
                             "Could not fetch market details for %s with query %s: %s",
                             self.market_id,
                             query,
