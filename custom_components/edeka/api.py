@@ -146,7 +146,9 @@ class EdekaAPIClient:
             if "marketsearch/markets" in url:
                 _LOGGER.debug("EDEKA API request failed for %s: %s", log_endpoint, exc)
             else:
-                _LOGGER.warning("EDEKA API request failed for %s: %s", log_endpoint, exc)
+                _LOGGER.warning(
+                    "EDEKA API request failed for %s: %s", log_endpoint, exc
+                )
             raise EdekaAPIError(f"EDEKA API request failed: {exc}") from exc
 
     def _ensure_offers_token(self) -> str:
