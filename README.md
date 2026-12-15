@@ -3,7 +3,7 @@
   <p><strong>A secure, robust Home Assistant integration that fetches weekly offers and market status for your local EDEKA market directly from the official EDEKA Web API.</strong></p>
 
 <!-- ha-marketplace:exclude-start -->
-  [![HACS Custom](https://img.shields.io/badge/HACS-Custom-orange.svg?style=for-the-badge)](https://hacs.xyz)
+  [![Home Assistant Marketplace (fka HACS) Custom](https://img.shields.io/badge/HACS-Custom-orange.svg?style=for-the-badge)](https://hacs.xyz)
   [![Downloads (Current release)](https://img.shields.io/github/downloads/FaserF/ha-edeka/latest/edeka.zip?label=Downloads%20(Current%20release)&style=for-the-badge)](https://github.com/FaserF/ha-edeka/releases)
   [![GitHub Release](https://img.shields.io/github/v/release/FaserF/ha-edeka?style=for-the-badge)](https://github.com/FaserF/ha-edeka/releases)
   [![License](https://img.shields.io/github/license/FaserF/ha-edeka?style=for-the-badge)](LICENSE)
@@ -20,6 +20,7 @@
 | [🧑‍💻 Development](#-development) | [💖 Credits](#-credits--acknowledgements) | [📄 License](#-license) | |
 
 ### Why use this integration?
+
 Instead of scraping public HTML pages (which constantly break) or using generic web frames, this integration connects directly to the official EDEKA Web API. Using curl_cffi for browser impersonation, it fetches structured, high-fidelity offer and market data in real-time.
 
 ---
@@ -31,6 +32,7 @@ Check out our full collection of Home Assistant supermarket integrations and the
 | Repository | Description |
 | :--- | :--- |
 | 🏷️ [**Grocery Deals (ha-grocery-deals)**](https://github.com/FaserF/ha-grocery-deals) | **Smart multi-store price comparison hub (aggregates all 5 integrations)** |
+| 🔴 [**ha-penny**](https://github.com/FaserF/ha-penny) | PENNY digital receipts (eBons) & loyalty points |
 | 🔴 [**ha-rewe**](https://github.com/FaserF/ha-rewe) | REWE weekly offers, bonus points, coupons & product filters |
 | 🔵 [**ha-lidl**](https://github.com/FaserF/ha-lidl) | Lidl Plus weekly offers, coupons & digital receipts |
 | ⚪ [**ha-aldi**](https://github.com/FaserF/ha-aldi) | ALDI Süd & ALDI Nord weekly flyers & brochures |
@@ -60,6 +62,14 @@ It groups all sensors under a single market device and implements advanced lock-
 > [!WARNING]
 > **eBons (receipts) and Coupons are currently NOT supported.**
 > EDEKA's personal data endpoints require an OAuth2 access token issued exclusively by the official EDEKA iOS/Android App (via Keycloak). The `KEYCLOAK_IDENTITY` web session cookie does **not** grant access to these endpoints. Until a compatible token exchange is discovered, those sensors will always show `0 items` / `Keine Kassenbons`.
+
+<!-- -->
+
+> [!NOTE]
+> **NETTO Marken-Discount & API Version Note**
+>
+> - **NETTO Marken-Discount**: Although part of the EDEKA Group, NETTO Marken-Discount operates on separate API infrastructure outside the EDEKA B2C Web API (`b2c-gw.api.edeka`) and is out of scope for `ha-edeka`.
+> - **Offers API (`v1.0.5+`)**: Versions `v1.0.5+` use `/v2/offers/mobile` (replacing legacy `/eh/service/eh/offers`). If you see `404` on `/eh/service/eh/offers`, please ensure you are running `v1.0.5` or newer.
 
 - **🏪 Market Status Sensor** *(disabled by default)*:
   - Reports **Open / Closed** based on real-time business hours from the market's profile.
@@ -114,14 +124,14 @@ It groups all sensors under a single market device and implements advanced lock-
 | **Home Assistant Green & Offizielle Smart-Home-Hardware** | Empfohlene Hardware-Basis für lokale Home Assistant Integrationen | [Offizielle Geräte-Seite →](https://fabiseitz.de/go/ha-hardware) |
 | **Home Assistant Connect ZBT-1 (Zigbee / Thread)** | Lokales Zigbee2MQTT, ZHA & Matter-over-Thread Funknetz | [Offizielle Geräte-Seite →](https://fabiseitz.de/go/ha-zigbee) |
 
-
+<!-- ha-marketplace:exclude-start -->
 ## 📦 Installation
 
-### HACS (Recommended)
+### Home Assistant Marketplace (fka HACS) (Recommended)
 
 This integration is fully compatible with [HACS](https://hacs.xyz/).
 
-1. Open HACS in Home Assistant.
+1. Open Home Assistant Marketplace (fka HACS) in Home Assistant.
 2. Click on the three dots in the top right corner and select **Custom repositories**.
 3. Add `FaserF/ha-edeka` with category **Integration**.
 4. Search for "EDEKA Offers".
@@ -134,6 +144,7 @@ This integration is fully compatible with [HACS](https://hacs.xyz/).
 1. Download the latest release zip file.
 2. Extract the `custom_components/edeka` folder into your Home Assistant's `custom_components` directory.
 3. Restart Home Assistant.
+<!-- ha-marketplace:exclude-end -->
 
 ## ⚙️ Configuration
 
@@ -148,6 +159,7 @@ This integration is fully compatible with [HACS](https://hacs.xyz/).
 
 > [!TIP]
 > **How to find your Market ID manually (e.g. if automatic search is rate-limited):**
+>
 > 1. Go to [edeka.de/marktsuche.jsp](https://www.edeka.de/marktsuche.jsp) and search for your local store.
 > 2. Click on your store to view its market page.
 > 3. The **Market ID** can be found in the URL (e.g., `https://www.edeka.de/eh/nord/e-center-8001860/...` -> Market ID is `8001860`) or in the store details.
@@ -175,6 +187,7 @@ Without account credentials, the integration operates in public mode and fetches
 ### Option 1: PAYBACK / EDEKA Barcode Only *(simplest — 10 seconds)*
 
 If you only want the **Checkout QR Code**:
+
 1. Open the official **EDEKA App** or **PAYBACK App**, or check your physical **PAYBACK / EDEKA Card**.
 2. Copy the **barcode number** (printed under the barcode or in the app).
 3. In Home Assistant, go to **Settings > Devices & Services > EDEKA Offers > Options**.
@@ -191,7 +204,7 @@ A Session Token field exists in the integration for future use. At this time it 
 <details>
 <summary>How to extract the <code>KEYCLOAK_IDENTITY</code> cookie anyway (for future use / debugging)</summary>
 
-1. Open [https://login.edeka/app](https://login.edeka/app) in your browser and log in.
+1. Open [https://login.edeka/app__PROT_74__ in your browser and log in.
 2. Press **F12** → **Application** tab (Chrome/Edge) or **Storage** tab (Firefox).
 3. Under **Cookies** → `https://login.edeka`, find **`KEYCLOAK_IDENTITY`**.
 4. Copy its full value (`eyJ...`) and paste it as Session Token in Home Assistant.
@@ -216,27 +229,35 @@ You can easily configure or update the integration at any time:
 The community has built dedicated cards to display Edeka discounts beautifully in your dashboard.
 
 ### Custom Discounts Card
+
 A dedicated Lovelace card maintained by the community:
 
 [![Discounts Card](https://img.shields.io/badge/Lovelace-%20Discounts%20Card-brightgreen?style=for-the-badge&logo=home-assistant)](https://github.com/schblondie/discounts-card)
 
 ---
+
 ## 🧑‍💻 Development
 
 ### Ruff Linter
+
 Ensure formatting and import order matches:
+
 ```bash
 ruff check . --fix
 ```
 
 ### Type Checking
+
 Ensure all files pass strict type checking:
+
 ```bash
 mypy .
 ```
 
 ### Testing
+
 Run the automated test suite:
+
 ```bash
 pytest
 ```
