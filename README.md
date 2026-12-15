@@ -2,10 +2,12 @@
   <h1>EDEKA Offers (for Home Assistant) 🛒</h1>
   <p><strong>A secure, robust Home Assistant integration that fetches weekly offers and market status for your local EDEKA market directly from the official EDEKA Web API.</strong></p>
 
+<!-- ha-marketplace:exclude-start -->
   [![HACS Custom](https://img.shields.io/badge/HACS-Custom-orange.svg?style=for-the-badge)](https://hacs.xyz)
   [![Downloads (Current release)](https://img.shields.io/github/downloads/FaserF/ha-edeka/latest/edeka.zip?label=Downloads%20(Current%20release)&style=for-the-badge)](https://github.com/FaserF/ha-edeka/releases)
   [![GitHub Release](https://img.shields.io/github/v/release/FaserF/ha-edeka?style=for-the-badge)](https://github.com/FaserF/ha-edeka/releases)
   [![License](https://img.shields.io/github/license/FaserF/ha-edeka?style=for-the-badge)](LICENSE)
+<!-- ha-marketplace:exclude-end -->
 </div>
 
 ---
