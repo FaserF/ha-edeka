@@ -27,6 +27,13 @@
       "discovery_confirm": {
         "title": "EDEKA-Markt in der Nähe gefunden",
         "description": "Ein EDEKA-Markt wurde in der Nähe deines Home Assistant Standorts gefunden:\n\n**{name}**\n{street}, {city}\n\nMöchtest du ihn hinzufügen?"
+      },
+      "privacy": {
+        "title": "Datenverarbeitung & Datenschutz",
+        "description": "**{integration_name}** — Transparenz-Übersicht:\n\n- **Verarbeitete Daten:** {data_scope}\n- **Ziel:** {destination}\n- **Aktualisierung:** {frequency}\n- **Lokale Speicherung:** {storage}",
+        "data": {
+          "privacy_accepted": "Ich habe die Datenverarbeitung verstanden und akzeptiere sie"
+        }
       }
     },
     "abort": {
@@ -37,7 +44,10 @@
       "invalid_market_id": "Bitte gib eine gültige EDEKA-Markt-ID ein.",
       "search_failed": "Die EDEKA-Marktsuche-API ist aktuell ratenlimitiert oder nicht erreichbar. Bitte gib die numerische Markt-ID direkt ein (siehe Dokumentation: {doc_url}).",
       "no_markets_found": "Keine EDEKA-Märkte gefunden, die deiner Suchanfrage entsprechen. Bitte versuche eine andere Suche oder gib die numerische Markt-ID direkt ein.",
-      "unknown": "Ein unbekannter Fehler ist aufgetreten."
+      "unknown": "Ein unbekannter Fehler ist aufgetreten.",
+      "privacy_required": "Bitte bestätige den Datenschutzhinweis, um fortzufahren.",
+      "cannot_connect": "Verbindung fehlgeschlagen. Bitte Host, Netzwerk oder Dienst prüfen.",
+      "invalid_auth": "Ungültige Zugangsdaten."
     }
   },
   "options": {

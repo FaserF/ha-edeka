@@ -21,6 +21,10 @@ async def test_config_flow_user_direct_id(hass: HomeAssistant) -> None:
         result["flow_id"],
         {"search_or_id": "123456"},
     )
+    if result2.get("step_id") == "privacy":
+        result2 = await hass.config_entries.flow.async_configure(
+            result2["flow_id"], {"privacy_accepted": True}
+        )
     assert result2["type"] == FlowResultType.CREATE_ENTRY
     assert result2["title"] == "EDEKA 123456"
     assert result2["data"] == {"market_id": "123456"}
@@ -62,6 +66,10 @@ async def test_config_flow_search_and_select(hass: HomeAssistant) -> None:
             result2["flow_id"],
             {"market_id": "913988"},
         )
+        if result3.get("step_id") == "privacy":
+            result3 = await hass.config_entries.flow.async_configure(
+                result3["flow_id"], {"privacy_accepted": True}
+            )
         assert result3["type"] == FlowResultType.CREATE_ENTRY
         assert result3["title"] == "EDEKA Schlemmer Markt STRUVE (Bahnhofstr. 31)"
         assert result3["data"] == {

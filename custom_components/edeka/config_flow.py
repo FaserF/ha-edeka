@@ -21,6 +21,7 @@ from homeassistant.helpers.selector import (
 )
 
 from .api import EdekaAPIClient
+from .config_flow_base import BaseConfigFlow, BaseOptionsFlow
 from .const import (
     CONF_AUTO_ACTIVATE_COUPONS,
     CONF_CARD_NUMBER,
@@ -37,7 +38,7 @@ from .const import (
 _LOGGER = logging.getLogger(__name__)
 
 
-class EdekaConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
+class EdekaConfigFlow(BaseConfigFlow, domain=DOMAIN):
     """Handle a config flow for EDEKA Offers."""
 
     VERSION = 1
@@ -64,7 +65,7 @@ class EdekaConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             self._selected_entry_data[CONF_AUTO_ACTIVATE_COUPONS] = user_input.get(
                 CONF_AUTO_ACTIVATE_COUPONS, False
             )
-            return self.async_create_entry(
+            return await self.async_finish_with_privacy(
                 title=self._selected_title,
                 data=self._selected_entry_data,
             )
@@ -108,7 +109,7 @@ class EdekaConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 title = f"{name} ({street})" if street else name
             else:
                 title = f"EDEKA {name} ({street})" if street else f"EDEKA {name}"
-            return self.async_create_entry(title=title, data=self._discovery_data)
+            return await self.async_finish_with_privacy(title=title, data=self._discovery_data)
 
         return self.async_show_form(step_id="discovery_confirm")
 
@@ -133,7 +134,7 @@ class EdekaConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 _LOGGER.debug(
                     "Creating config entry directly for market ID: %s", user_value
                 )
-                return self.async_create_entry(
+                return await self.async_finish_with_privacy(
                     title=f"EDEKA {user_value}",
                     data={CONF_MARKET_ID: user_value},
                 )
@@ -217,7 +218,7 @@ class EdekaConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 selected_name,
                 market_id,
             )
-            return self.async_create_entry(
+            return await self.async_finish_with_privacy(
                 title=selected_name,
                 data=entry_data,
             )
@@ -252,7 +253,7 @@ class EdekaConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         return EdekaOptionsFlowHandler(config_entry)
 
 
-class EdekaOptionsFlowHandler(config_entries.OptionsFlow):
+class EdekaOptionsFlowHandler(BaseOptionsFlow):
     """Handle options flow for EDEKA Offers."""
 
     def __init__(self, config_entry: config_entries.ConfigEntry) -> None:
