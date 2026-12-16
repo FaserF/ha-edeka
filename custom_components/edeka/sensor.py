@@ -222,7 +222,7 @@ class EdekaMarketStatusSensor(
                 current_time = now.time()
                 if from_time <= current_time <= to_time:
                     return "Open"
-        except (ValueError, TypeError, AttributeError):
+        except ValueError, TypeError, AttributeError:
             pass
         return "Closed"
 

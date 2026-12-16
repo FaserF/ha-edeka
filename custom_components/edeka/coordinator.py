@@ -165,7 +165,7 @@ class EdekaDataUpdateCoordinator(DataUpdateCoordinator):
             if "last_success" in cache:
                 try:
                     self._last_success = dt_util.parse_datetime(cache["last_success"])
-                except (ValueError, TypeError):
+                except ValueError, TypeError:
                     self._last_success = None
         else:
             _LOGGER.debug("No cached EDEKA data found for market %s", self.market_id)

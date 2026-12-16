@@ -109,7 +109,9 @@ class EdekaConfigFlow(BaseConfigFlow, domain=DOMAIN):
                 title = f"{name} ({street})" if street else name
             else:
                 title = f"EDEKA {name} ({street})" if street else f"EDEKA {name}"
-            return await self.async_finish_with_privacy(title=title, data=self._discovery_data)
+            return await self.async_finish_with_privacy(
+                title=title, data=self._discovery_data
+            )
 
         return self.async_show_form(step_id="discovery_confirm")
 
