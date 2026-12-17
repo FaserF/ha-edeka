@@ -33,7 +33,9 @@ from .const import (
     ATTR_DISCOUNT_TITLE,
     ATTR_PICTURE,
     ATTR_VALID_DATE,
+    BRAND_NETTO,
     CONF_AUTO_ACTIVATE_COUPONS,
+    CONF_BRAND,
     CONF_CARD_NUMBER,
     CONF_MARKET_ID,
     CONF_PRODUCT_FILTERS,
@@ -44,6 +46,7 @@ from .const import (
     ISSUE_ID_CONNECTION,
     MIN_UPDATE_INTERVAL,
 )
+from .netto_api import NettoAPIClient
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -397,13 +400,20 @@ class EdekaDataUpdateCoordinator(DataUpdateCoordinator):
             "EDEKA market %s: starting synchronous fetch sequence", self.market_id
         )
         try:
-            client = EdekaAPIClient(cookies=cookies)
-            offers_response = client.get_offers(self.market_id)
-            raw_offers = (
-                offers_response.get("docs", [])
-                if isinstance(offers_response, dict)
-                else offers_response
-            )
+            is_netto = self.entry.data.get(CONF_BRAND) == BRAND_NETTO or str(
+                self.market_id
+            ).startswith("netto_")
+            if is_netto:
+                offers_response = NettoAPIClient().get_offers(self.market_id)
+                raw_offers = offers_response.get("offers", [])
+            else:
+                client = EdekaAPIClient(cookies=cookies)
+                offers_response = client.get_offers(self.market_id)
+                raw_offers = (
+                    offers_response.get("docs", [])
+                    if isinstance(offers_response, dict)
+                    else offers_response
+                )
             is_national = (
                 bool(offers_response.get("national", False))
                 if isinstance(offers_response, dict)

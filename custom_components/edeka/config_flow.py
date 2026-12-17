@@ -23,7 +23,10 @@ from homeassistant.helpers.selector import (
 from .api import EdekaAPIClient
 from .config_flow_base import BaseConfigFlow, BaseOptionsFlow
 from .const import (
+    BRAND_EDEKA,
+    BRAND_NETTO,
     CONF_AUTO_ACTIVATE_COUPONS,
+    CONF_BRAND,
     CONF_CARD_NUMBER,
     CONF_MARKET_ID,
     CONF_PRODUCT_FILTERS,
@@ -34,6 +37,7 @@ from .const import (
     MAX_UPDATE_INTERVAL,
     MIN_UPDATE_INTERVAL,
 )
+from .netto_api import NettoAPIClient
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -50,6 +54,7 @@ class EdekaConfigFlow(BaseConfigFlow, domain=DOMAIN):
         self._login_requested: bool = False
         self._selected_entry_data: dict[str, Any] = {}
         self._selected_title: str = ""
+        self._brand: str = BRAND_EDEKA
 
     async def async_step_login(
         self, user_input: dict[str, Any] | None = None
@@ -142,9 +147,12 @@ class EdekaConfigFlow(BaseConfigFlow, domain=DOMAIN):
                 )
 
             # Search text path
+            self._brand = str(user_input.get(CONF_BRAND, BRAND_EDEKA))
             try:
                 _LOGGER.debug("Executing market search for query: '%s'", user_value)
-                client = EdekaAPIClient()
+                client: Any = (
+                    NettoAPIClient() if self._brand == BRAND_NETTO else EdekaAPIClient()
+                )
                 results = await self.hass.async_add_executor_job(
                     client.market_search, user_value
                 )
@@ -166,6 +174,12 @@ class EdekaConfigFlow(BaseConfigFlow, domain=DOMAIN):
         # Show input form for search queries or direct IDs
         schema = vol.Schema(
             {
+                vol.Optional(CONF_BRAND, default=BRAND_EDEKA): SelectSelector(
+                    SelectSelectorConfig(
+                        options=[BRAND_EDEKA, BRAND_NETTO],
+                        mode=SelectSelectorMode.DROPDOWN,
+                    )
+                ),
                 vol.Required("search_or_id"): str,
                 vol.Optional("login_to_edeka_account", default=False): bool,
             }
@@ -191,8 +205,12 @@ class EdekaConfigFlow(BaseConfigFlow, domain=DOMAIN):
             await self.async_set_unique_id(market_id)
             self._abort_if_unique_id_configured()
 
-            selected_name = f"EDEKA {market_id}"
-            entry_data = {CONF_MARKET_ID: market_id}
+            selected_name = (
+                f"Netto {market_id}"
+                if self._brand == BRAND_NETTO
+                else f"EDEKA {market_id}"
+            )
+            entry_data = {CONF_MARKET_ID: market_id, CONF_BRAND: self._brand}
             for res in self._search_results:
                 if str(res.get("id")) == market_id:
                     addr = res.get("contact", {}).get("address", {})

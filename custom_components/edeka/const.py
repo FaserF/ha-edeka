@@ -5,6 +5,9 @@ ATTRIBUTION = "Data provided by EDEKA Web API"
 PLATFORMS = ["sensor", "button", "image"]
 
 # Configuration keys
+CONF_BRAND = "brand"
+BRAND_EDEKA = "edeka"
+BRAND_NETTO = "netto"
 CONF_MARKET_ID = "market_id"
 CONF_UPDATE_INTERVAL = "update_interval"
 CONF_CARD_NUMBER = "card_number"
