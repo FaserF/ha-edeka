@@ -18,5 +18,9 @@
   "requirements": [
     "curl_cffi>=0.15.0"
   ],
-  "version": "1.0.5"
+  "version": "1.0.5",
+  "dependencies": [
+    "http",
+    "panel_custom"
+  ]
 }

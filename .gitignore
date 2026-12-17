@@ -67,3 +67,5 @@ custom_components/edeka/certs/
 edeka.apk
 scratch/
 temp_certs/
+node_modules/
+frontend/node_modules/
