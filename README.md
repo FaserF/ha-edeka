@@ -294,7 +294,7 @@ This project is licensed under the MIT License. See the [LICENSE](LICENSE) file 
 ### Home Assistant Marketplace (fka HACS) (Recommended)
 
 1. Open **Home Assistant Marketplace** (or **HACS**) in Home Assistant.
-2. Search for **ha-edeka** (or add `https://github.com/FaserF/ha-edeka` as a custom repository).
+2. Search for **repo** (or add `https://github.com/FaserF/ha-edeka` as a custom repository).
 3. Download the integration and restart Home Assistant.
 4. Add the integration via **Settings → Devices & Services → Add Integration** (`edeka`).
 
