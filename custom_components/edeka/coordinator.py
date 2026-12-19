@@ -310,14 +310,9 @@ class EdekaDataUpdateCoordinator(DataUpdateCoordinator):
                     data=updated_data,
                 )
 
-            # Clear any active repair issue
-            if self._issue_created:
-                _LOGGER.debug(
-                    "EDEKA market %s: clearing active connection repair issue",
-                    self.market_id,
-                )
-                ir.async_delete_issue(self.hass, DOMAIN, ISSUE_ID_CONNECTION)
-                self._issue_created = False
+            # Clear any active repair issue (always delete so issues persisted across restarts clear on recovery)
+            ir.async_delete_issue(self.hass, DOMAIN, ISSUE_ID_CONNECTION)
+            self._issue_created = False
 
             return data
 
