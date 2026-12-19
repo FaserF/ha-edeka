@@ -27,3 +27,24 @@ frontend:
   mode: ha-panel
   panel:
     show_in_sidebar: false
+deprecated: false
+pages:
+  enabled: true
+sponsors:
+  enabled: true
+  github: FaserF
+  paypal: FaserF
+readme:
+  managed: true
+  owner: FaserF
+  repo_name: ha-edeka
+  title: EDEKA Offers
+  tagline: Home Assistant integration for EDEKA weekly offers & Bonus deals. Connects
+    to the official EDEKA Mobile API with auto-discovery, location-based market detection,
+    and anti-ban protection.
+  docs_url: https://faserf.github.io/ha-edeka/
+  banner:
+    mode: capsule
+  quick_links: true
+  show_support: true
+  show_agent_commands: true
