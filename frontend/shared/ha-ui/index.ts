@@ -3,8 +3,12 @@ export {
   navigateBackToHa,
   renderHaNav,
   renderHaTopBar,
+  renderThemeSwitcher,
+  resolveInitialPanelRoute,
+  syncHostFaserfTheme,
   toggleHaSidebar,
   type HaDockOptions,
+  type HaInitialPanelRoute,
   type HaNavItem,
   type HaTopBarOptions,
 } from "../ha-panel-shell";
@@ -22,17 +26,53 @@ export {
   renderChatThread,
   type HaChatComposerOptions,
   type HaChatMessage,
+  type HaChatStep,
+  type HaChatToolCall,
 } from "./chat";
 export {
+  cleanFlowSubmitValues,
+  extractFlowValues,
   haConfigStyles,
   loadIntegrationOptionsFlow,
+  reloadIntegrationConfigEntry,
   renderConfigView,
   submitIntegrationOptionsFlow,
   type ConfigHassApi,
+  type ConfigViewRenderOptions,
   type ConfigViewState,
   type HaConfigEntrySummary,
   type HaOptionsFlowStep,
+  type HaSchemaField,
 } from "./config-view";
+export {
+  haOverviewStyles,
+  loadIntegrationOverviewData,
+  renderAutoOverview,
+  type AutoOverviewCallbacks,
+  type AutoOverviewSlots,
+  type AutoOverviewState,
+  type HaDeviceRegistryEntry,
+  type HaEntityRegistryEntry,
+  type HaStateObj,
+  type OverviewHassApi,
+} from "./overview-view";
+export {
+  haControlStyles,
+  renderConnectionPulse,
+  renderDataTableOrCards,
+  renderDrawer,
+  renderProgressBar,
+  renderProgressRing,
+  renderSearchFilterBar,
+  renderSegmentedControl,
+  renderToast,
+  type DrawerOptions,
+  type FilterChipOption,
+  type SearchFilterBarOptions,
+  type SegmentedOption,
+  type TableColumn,
+} from "./controls";
+export { haMarkdownStyles, markdownToSafeHtml, renderRichMarkdown } from "./markdown";
 export {
   haUiPrimitiveStyles,
   renderEmptyState,
@@ -46,5 +86,19 @@ export {
   type HaStatusTone,
   type HeroCardOptions,
 } from "./primitives";
-export { haUiTokens } from "./tokens.css";
-export type { HaRepoMeta, ReadmeSection } from "../vite-repo-meta";
+export {
+  FASERF_THEMES,
+  getStoredFaserfTheme,
+  haUiTokens,
+  setStoredFaserfTheme,
+  type FaserfThemeId,
+} from "./tokens.css";
+export { HaPanelBase, type HaPrimaryTab, type HaSystemSubTab } from "./panel-base";
+export type {
+  HaFieldDocs,
+  HaPanelConfig,
+  HaRepoMeta,
+  HaStepDoc,
+  HaSubpageConfig,
+  ReadmeSection,
+} from "../vite-repo-meta";
