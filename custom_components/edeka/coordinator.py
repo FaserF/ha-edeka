@@ -395,7 +395,8 @@ class EdekaDataUpdateCoordinator(DataUpdateCoordinator):
             "EDEKA market %s: starting synchronous fetch sequence", self.market_id
         )
         try:
-            is_netto = self.entry.data.get(CONF_BRAND) == BRAND_NETTO or str(
+            entry_data = getattr(getattr(self, "config_entry", None), "data", None) or {}
+            is_netto = entry_data.get(CONF_BRAND) == BRAND_NETTO or str(
                 self.market_id
             ).startswith("netto_")
             if is_netto:
