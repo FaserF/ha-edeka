@@ -50,36 +50,6 @@ Home Assistant integration for EDEKA weekly offers & Bonus deals. Connects to th
 
 ---
 
-## 🧭 Quick Links
-
-| | | | |
-| :--- | :--- | :--- | :--- |
-| [✨ Features](#-features) | [📦 Installation](#-installation) | [⚙️ Configuration](#️-configuration) | [🛠️ Options](#️-options-flow) |
-| [🧑‍💻 Development](#-development) | [💖 Credits](#-credits--acknowledgements) | [📄 License](#-license) | |
-
-### Why use this integration?
-
-Instead of scraping public HTML pages (which constantly break) or using generic web frames, this integration connects directly to the official EDEKA Web API. Using curl_cffi for browser impersonation, it fetches structured, high-fidelity offer and market data in real-time.
-
----
-
-### 🛒 Supermarket Family & Deals Hub
-
-Check out our full collection of Home Assistant supermarket integrations and the multi-store aggregator:
-
-| Repository | Description |
-| :--- | :--- |
-| 🏷️ [**Grocery Deals (ha-grocery-deals)**](https://github.com/FaserF/ha-grocery-deals) | **Smart multi-store price comparison hub (aggregates all 5 integrations)** |
-| 🔴 [**ha-penny**](https://github.com/FaserF/ha-penny) | PENNY digital receipts (eBons) & loyalty points |
-| 🔴 [**ha-rewe**](https://github.com/FaserF/ha-rewe) | REWE weekly offers, bonus points, coupons & product filters |
-| 🔵 [**ha-lidl**](https://github.com/FaserF/ha-lidl) | Lidl Plus weekly offers, coupons & digital receipts |
-| ⚪ [**ha-aldi**](https://github.com/FaserF/ha-aldi) | ALDI Süd & ALDI Nord weekly flyers & brochures |
-| 🔴 [**ha-norma**](https://github.com/FaserF/ha-norma) | Norma weekly store discounts & flyer offers |
-
----
-
-It groups all sensors under a single market device and implements advanced lock-serialisation, random jitter delays, and backoffs to keep your setup stable and prevent rate-limiting.
-
 ## ✨ Features
 
 - **🛒 Offers Sensor**:
@@ -138,21 +108,6 @@ It groups all sensors under a single market device and implements advanced lock-
 - **🔍 Diagnostic Downloads**:
   - Full support for Home Assistant UI Diagnostics with sensitive data automatically redacted.
 
-## ❤️ Support This Project
-
-> I maintain this integration in my **free time alongside my regular job** — debugging, building features, and keeping the API integration updated.
->
-> **This project is and will always remain 100% free.**
->
-> Donations are completely voluntary — but they help me stay motivated and dedicate more time to maintaining open-source tools!
-
-<div align="center">
-
-
-</div>
-
----
-
 ## 🔌 Recommended Hardware & Ecosystem Links
 
 | Device / Service | Integration Use Case | Link |
@@ -161,31 +116,10 @@ It groups all sensors under a single market device and implements advanced lock-
 | **Home Assistant Connect ZBT-1 (Zigbee / Thread)** | Lokales Zigbee2MQTT, ZHA & Matter-over-Thread Funknetz | [Offizielle Geräte-Seite →](https://fabiseitz.de/go/ha-zigbee) |
 
 <!-- ha-marketplace:exclude-start -->
-## 📦 Installation
-
-### Home Assistant Marketplace (fka HACS) (Recommended)
-
-This integration is fully compatible with [HACS](https://hacs.xyz/).
-
-1. Open Home Assistant Marketplace (fka HACS) in Home Assistant.
-2. Click on the three dots in the top right corner and select **Custom repositories**.
-3. Add `FaserF/ha-edeka` with category **Integration**.
-4. Search for "EDEKA Offers".
-5. Install and restart Home Assistant.
-
-
-### Manual Installation
-
-1. Download the latest release zip file.
-2. Extract the `custom_components/edeka` folder into your Home Assistant's `custom_components` directory.
-3. Restart Home Assistant.
-<!-- ha-marketplace:exclude-end -->
-
 ## ⚙️ Configuration
 
 1. Navigate to **Settings › Devices & Services** in Home Assistant.
 2. Click **Add Integration** and search for **EDEKA Offers**.
-
 
 3. Enter your ZIP code, city name, or a direct **Market ID** to search for your local EDEKA market.
 4. Select your specific market from the dropdown list.
@@ -266,7 +200,6 @@ The community has built dedicated cards to display Edeka discounts beautifully i
 
 A dedicated Lovelace card maintained by the community:
 
-
 ---
 
 ## 🧑‍💻 Development
@@ -302,10 +235,6 @@ This integration relies on reverse-engineering work and community research from 
 - **[ByteSizedMarius/edekarse-engineering](https://github.com/ByteSizedMarius/edekarse-engineering)**: For mapping out the EDEKA mobile API and providing Go/Python wrappers.
 - **[foo-git/edeka-discounts](https://github.com/foo-git/edeka-discounts)**: For endpoint structures and headers.
 - **[torbenpfohl/edeka-discounts](https://github.com/torbenpfohl/edeka-discounts)**: For API research and documentation.
-
-## 📄 License
-
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
 <!-- readme:custom-end -->
 
 <!-- readme:install-start -->
@@ -336,7 +265,7 @@ This project is licensed under the MIT License. See the [LICENSE](LICENSE) file 
 
 </div>
 
-More sponsorship options: [https://fabiseitz.de/sponsor.html](https://fabiseitz.de/sponsor.html)
+More sponsorship options: [https://github.com/sponsors/FaserF](https://github.com/sponsors/FaserF)
 <!-- readme:support-end -->
 
 <!-- readme:footer-start -->
