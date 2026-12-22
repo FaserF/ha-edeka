@@ -1,4 +1,10 @@
 > [!WARNING]
+> **Deprecated / Replaced by [Grocery Hub (`FaserF/ha-grocery-deals`)](https://github.com/FaserF/ha-grocery-deals)**
+>
+> All standalone supermarket integrations (`ha-aldi`, `ha-edeka`, `ha-lidl`, `ha-norma`, `ha-penny`, `ha-rewe`) are being consolidated into **[FaserF/ha-grocery-deals](https://github.com/FaserF/ha-grocery-deals)** (Grocery Hub).
+> Future bug fixes, API updates, and new features will be implemented **exclusively** in Grocery Hub. Please migrate to `FaserF/ha-grocery-deals` and open new issues or feature requests there.
+
+> [!WARNING]
 > **DEPRECATED & CONSOLIDATED:** This integration has been merged into **[FaserF/ha-grocery-hub](https://github.com/FaserF/ha-grocery-hub)** (unified Grocery Hub & simulated digital *Blätterkatalog* for REWE, EDEKA/Netto, Lidl + Lidl Plus, ALDI Nord/Süd, Norma & PENNY).
 > Existing configuration entries are **automatically migrated and disabled** on startup by `grocery_hub`. Please install **Grocery Hub** instead.
 
